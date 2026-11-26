@@ -1,4 +1,4 @@
-# 🏛️ Architecture Decision Records (ADR) — Finanças API
+# Architecture Decision Records (ADR) — Finanças API
 
 Este documento registra as decisões arquiteturais e técnicas fundamentais do produto para garantir simplicidade operacional, integridade financeira e segurança multi-usuário.
 
