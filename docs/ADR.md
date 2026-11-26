@@ -50,3 +50,9 @@ Este documento registra as decisões arquiteturais e técnicas fundamentais do p
   * `ER_DUP_ENTRY` (`errno 1062`) -> Traduzido para `HTTP 409 Conflict` identificando a constraint violada (`uq_usuarios_cpf`, `uq_usuarios_email`, `uq_categorias_usuario_nome_tipo`, etc.).
   * `ER_ROW_IS_REFERENCED_2` (`errno 1451`) -> Traduzido para `HTTP 409 Conflict` ao tentar excluir categorias ou fontes/destinos que já possuem lançamentos financeiros atrelados.
 
+## ADR-004: Separacao Backend/Frontend, Next.js App Router e Style Guide Waka Waka
+- **Decisao:** Separar o projeto em `backend/` (Express + MySQL/Prisma + Swagger) e `frontend/` (Next.js 14 App Router + TypeScript Strict + Zod + Tailwind CSS), utilizando proxy `/api/*` no `next.config.js` para a porta `3333` e autenticacao via cookie (sem `localStorage`).
+- **Design System:** Aplicado o padrao monocromatico (`#edeae4` Bone Paper, `#28282a` Ink Black, `0px` border-radius, botoes outlined).
+
+## ADR-005: Prisma Schema, Seed e Testes Automatizados
+- **Decisao:** Mapeado o schema MySQL em `prisma/schema.prisma` (`prisma.config.ts` no Prisma 7), criado `prisma/seed.js` via `mysql2/promise` com 2 perfis de acesso rapido (`demo@financas.com` e `admin@financas.com`) e bateria de testes Jest + Supertest em `tests/api.test.js`.

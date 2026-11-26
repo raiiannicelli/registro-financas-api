@@ -41,3 +41,4 @@ API RESTful multi-usuário para gestão financeira pessoal, controle rigoroso de
 | **RF9** | **Motor de Faturas de Cartão** (`GET /relatorios/faturas`) | P1 | Calcula a competência (`AAAA-MM`) de cada lançamento com base no `dia_fechamento` em UTC, projeta faturas vigentes/futuras (padrão 3 meses) e informa `limiteUtilizado` e `limiteDisponivel`. |
 | **RF10** | **Diagnóstico de Saúde Financeira** (`GET /saude-financeira`) | P2 | Calcula taxa de poupança, comprometimento de renda com faturas futuras, distribuição 50/30/20 e emite recomendações acionáveis em JSON. |
 
+
