@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bone-paper: #edeae4;
+  --color-stone-gray: #c9c7c4;
+  --color-ink-black: #28282a;
+}
+
+* {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+html,
+body {
+  background-color: var(--color-bone-paper);
+  color: var(--color-ink-black);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-ink-black);
+  color: var(--color-bone-paper);
+}
+

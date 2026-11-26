@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum TipoMovimento {
+  entrada
+  saida
+}
+
+enum TipoFonteDestino {
+  conta
+  cartao_credito
+  dinheiro
+  outros
+}
+
+model Usuario {
+  id         Int            @id @default(autoincrement()) @db.UnsignedInt
+  nome       String         @db.VarChar(120)
+  email      String         @unique(map: "uq_usuarios_email") @db.VarChar(150)
+  cpf        String         @unique(map: "uq_usuarios_cpf") @db.Char(11)
+  senha_hash String         @db.VarChar(255)
+  criado_em  DateTime       @default(now()) @db.Timestamp(0)
+  categorias Categoria[]
+  fontes     FonteDestino[]
+  lancamentos Lancamento[]
+
+  @@map("usuarios")
+}
+
+model Categoria {
+  id         Int           @id @default(autoincrement()) @db.UnsignedInt
+  usuario_id Int           @db.UnsignedInt
+  nome       String        @db.VarChar(80)
+  tipo       TipoMovimento
+  criado_em  DateTime      @default(now()) @db.Timestamp(0)
+  usuario    Usuario       @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+  lancamentos Lancamento[]
+
+  @@unique([usuario_id, nome, tipo], map: "uq_categorias_usuario_nome_tipo")
+  @@map("categorias")
+}
+
+model FonteDestino {
+  id             Int              @id @default(autoincrement()) @db.UnsignedInt
+  usuario_id     Int              @db.UnsignedInt
+  nome           String           @db.VarChar(80)
+  tipo           TipoFonteDestino
+  dia_fechamento Int?             @db.UnsignedTinyInt
+  dia_vencimento Int?             @db.UnsignedTinyInt
+  limite         Decimal?         @db.Decimal(12, 2)
+  criado_em      DateTime         @default(now()) @db.Timestamp(0)
+  usuario        Usuario          @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+  lancamentos    Lancamento[]
+
+  @@unique([usuario_id, nome], map: "uq_fontes_usuario_nome")
+  @@map("fontes_destinos")
+}
+
+model Lancamento {
+  id                 Int           @id @default(autoincrement()) @db.UnsignedInt
+  usuario_id         Int           @db.UnsignedInt
+  categoria_id       Int           @db.UnsignedInt
+  fonte_destino_id   Int           @db.UnsignedInt
+  tipo               TipoMovimento
+  descricao          String        @db.VarChar(200)
+  valor              Decimal       @db.Decimal(12, 2)
+  data               DateTime      @db.Date
+  parcela_atual      Int           @default(1) @db.UnsignedTinyInt
+  total_parcelas     Int           @default(1) @db.UnsignedTinyInt
+  grupo_parcelamento String?       @db.Char(36)
+  criado_em          DateTime      @default(now()) @db.Timestamp(0)
+
+  usuario       Usuario      @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+  categoria     Categoria    @relation(fields: [categoria_id], references: [id], onDelete: Restrict)
+  fonte_destino FonteDestino @relation(fields: [fonte_destino_id], references: [id], onDelete: Restrict)
+
+  @@index([usuario_id, data], map: "idx_lancamentos_usuario_data")
+  @@index([usuario_id, grupo_parcelamento], map: "idx_lancamentos_grupo_parcelamento")
+  @@map("lancamentos")
+}
