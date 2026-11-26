@@ -1,4 +1,4 @@
-# 📋 BACKLOG DO PRODUTO — Finanças Pessoais & Motor de Faturas API
+# BACKLOG DO PRODUTO — Finanças Pessoais & Motor de Faturas API
 
 ## Visão do Produto
 API RESTful multi-usuário para gestão financeira pessoal, controle rigoroso de fluxo de caixa (contas e cartões de crédito), motor de parcelamento em centavos sem erro de arredondamento, previsão de faturas futuras e diagnóstico de saúde financeira.
