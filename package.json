@@ -7,11 +7,11 @@
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
     "cli": "node frontend/cli.js",
-    "db:setup": "node backend/database/init.js",
-    "db:reset": "node backend/database/init.js --clean",
+    "db:reset": "prisma migrate reset --force",
     "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
     "prisma:push": "prisma db push",
-    "prisma:seed": "node prisma/seed.js",
+    "prisma:seed": "node backend/prisma/seed.js",
     "test": "jest --runInBand"
   },
   "dependencies": {

@@ -6,7 +6,7 @@ Sistema de gestao financeira pessoal com motor de faturas de cartao de credito, 
 
 O projeto e dividido em duas camadas independentes:
 
-- **Backend (`backend/`)**: API REST em Node.js com Express, autenticacao JWT (`express-jwt` e `jsonwebtoken`), hashing de senhas com `bcrypt`, conexao MySQL (`mysql2`), schema mapeado em Prisma (`prisma/schema.prisma`) e documentacao OpenAPI 3.0 via Swagger (`/api-docs`).
+- **Backend (`backend/`)**: API REST em Node.js com Express, autenticacao JWT (`express-jwt` e `jsonwebtoken`), hashing de senhas com `bcrypt`, conexao MySQL (`backend/prisma/connection.js`), schema e seed em Prisma (`backend/prisma/`) e documentacao OpenAPI 3.0 via Swagger (`/api-docs`).
 - **Frontend (`frontend/`)**: Aplicacao web em Next.js 14 (App Router), TypeScript Strict, Tailwind CSS e validacao de formularios com Zod, organizada em Atomic Design (`atoms`, `molecules`, `organisms`, `app`).
 - **Testes (`tests/`)**: Bateria de testes automatizados com Jest e Supertest.
 
@@ -18,7 +18,7 @@ Configure as variaveis de ambiente no arquivo `.env` na raiz de `projects/financ
 
 ```bash
 cd projects/financas-api
-npm run db:setup
+npm run prisma:migrate
 npm run prisma:seed
 ```
 

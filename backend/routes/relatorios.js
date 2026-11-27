@@ -1,5 +1,5 @@
 const express = require('express');
-const pool = require('../database/connection');
+const pool = require('../prisma/connection');
 const autenticar = require('../middleware/auth');
 const {
   calcularFatura,

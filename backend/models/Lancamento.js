@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const pool = require('../database/connection');
+const pool = require('../prisma/connection');
 
 /**
  * Divide um valor total em N parcelas utilizando aritmética de centavos inteiros (ADR-003).

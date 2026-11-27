@@ -1,4 +1,4 @@
-const pool = require('../database/connection');
+const pool = require('../prisma/connection');
 
 /**
  * As 9 categorias padrão criadas automaticamente no onboarding do usuário (RF1).
