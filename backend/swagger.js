@@ -36,9 +36,7 @@ module.exports = {
   info: {
     title: 'Financas API',
     version: '1.1.0',
-    description:
-      'API de Gestao Financeira Pessoal, Motor de Faturas e Saude Financeira.\n\n' +
-      '**Como testar:** 1) POST /auth/login → copie o `token`; 2) clique em **Authorize** e cole o token; 3) use as demais rotas.',
+    description: 'API de Gestao Financeira Pessoal, Motor de Faturas e Saude Financeira.',
   },
   servers: [{ url: 'http://localhost:3333' }],
   tags: [
